@@ -25,6 +25,13 @@ description: 쓴 한국어 글의 AI 티(번역투 · 관용구 · 상투 구조
    - 숫자 · 인용 · 서법(해야 한다 · ~로 보인다 같은 당위 · 완곡)이 사라졌다고 나오면 그 문장만 원문 쪽으로 되돌린다.
 6. 통과한 after 글을 merge_items 로 넣는다(중간 파일 내용은 항목에 넣지 않는다). 경로는 `~/.pes/docs/humanize/`.
 
+## 원본 규칙집 (필요할 때 읽는다 — im-not-ai v2.5.4, MIT)
+같은 폴더 `references/` 에 원본 전체가 있다. 고칠 때 유형 판단이 어려우면 해당 파일만 Read 로 읽는다(한꺼번에 다 읽지 않는다).
+- `quick-rules.md` — 슬림 룰북(핵심 유형 한 줄씩). 처음 한 번은 읽는다.
+- `ai-tell-taxonomy.md` — 86개 유형 전체 정의 · 처방 · 예문(크다 — 필요한 유형만 찾아 읽는다).
+- `rewriting-playbook.md` — 다시 쓰는 방법 · `diagnosis-rules.md` — 진단 기준.
+- `original-SKILL.md` — 원본 스킬 전문(파이썬 스크립트 부분은 `humanize` 실행 파일로 바꿔 읽는다: verify_gates.py → humanize gates, verify_change_rate.py → humanize change-rate …).
+
 ## 하지 않는다
 - 검사를 통과시키려고 숫자 · 근거를 지우거나 문장을 줄이지 않는다.
 - 고치기 전 글이 이미 자연스러우면 그대로 두고(변경률 0) 넘어간다.
