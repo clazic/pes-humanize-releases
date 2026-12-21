@@ -2,7 +2,7 @@
 # humanize 실행 파일 + humanize-korean 스킬 설치 (mac · Linux). 사용자 폴더에만 쓴다(관리자 권한 없음).
 set -eu
 REPO=clazic/pes-humanize-releases
-VER="${HUMANIZE_VERSION:-v0.1.2}"
+VER="${HUMANIZE_VERSION:-v0.1.3}"
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64) A=humanize-macos-arm64 ;;
   Darwin-x86_64) A=humanize-macos-x64 ;;
@@ -20,7 +20,7 @@ install -m 755 "$T/$A" "$HOME/.local/bin/humanize"
 curl -fsSL --retry 3 -o "$HOME/.claude/skills/humanize-korean/SKILL.md" "$B/SKILL.md"
 mkdir -p "$HOME/.claude/skills/humanize-korean/references"
 R="https://raw.githubusercontent.com/$REPO/$VER/skills/humanize-korean/references"
-for f in quick-rules.md ai-tell-taxonomy.md rewriting-playbook.md diagnosis-rules.md original-SKILL.md; do
+for f in quick-rules.md ai-tell-taxonomy.md rewriting-playbook.md diagnosis-rules.md original-agent-humanize-monolith.md; do
   curl -fsSL --retry 3 -o "$HOME/.claude/skills/humanize-korean/references/$f" "$R/$f" || true
 done
 curl -fsSL --retry 3 -o "$HOME/.claude/skills/humanize-korean/LICENSE-im-not-ai.txt" "https://raw.githubusercontent.com/$REPO/$VER/LICENSE-im-not-ai.txt" || true
